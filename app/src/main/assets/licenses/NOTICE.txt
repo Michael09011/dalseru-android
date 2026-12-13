@@ -1,0 +1,14 @@
+DALSERU v0.1.0-alpha — third-party acknowledgements
+
+Google LiteRT-LM 0.16.1 — Apache License 2.0; source:
+https://github.com/google-ai-edge/LiteRT-LM/tree/v0.16.1
+Google ADK Kotlin 2.0.0 — Apache License 2.0; source:
+https://github.com/google/adk-kotlin/tree/v2.0.0
+AndroidX (Jetpack Compose, Room, WorkManager, Activity) — Apache License 2.0:
+https://github.com/androidx/androidx
+Kotlin / kotlinx.coroutines — Apache License 2.0:
+https://github.com/JetBrains/kotlin and https://github.com/Kotlin/kotlinx.coroutines
+
+See the dependency metadata and packaged third-party notices for other transitive components.
+No model weights are redistributed; see docs/MODELS.md for upstream terms.
+This file does not apply a license to the DALSERU original source. No public redistribution is authorized by this file.

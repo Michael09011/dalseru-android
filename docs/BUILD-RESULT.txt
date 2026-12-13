@@ -1,0 +1,7 @@
+DALSERU v0.1.0-alpha — locally verified Android ARM64 APK.
+Gradle 9.9.3, JDK 21, Android compile SDK 37; target SDK 36, minimum SDK 28.
+assembleDebug and testDebugUnitTest passed: six unit tests, no failed or skipped tests.
+APK v2 debug certificate, package ID, 16 KiB ZIP alignment, and three ARM64 JNI binaries verified.
+LiteRT-LM upstream native notice and javax.annotation source archive match.
+SBOM validated against official CycloneDX 1.6 schema. No Galaxy S22+ or emulator runtime verified.
+CI workflow syntax inspected locally; a hosted run is a separate verification.

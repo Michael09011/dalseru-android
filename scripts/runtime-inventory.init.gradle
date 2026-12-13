@@ -1,0 +1,24 @@
+import groovy.json.JsonOutput
+import org.gradle.api.artifacts.result.ResolvedDependencyResult
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
+gradle.projectsEvaluated {
+  def app = gradle.rootProject.findProject(':app')
+  if(app==null) return
+  app.tasks.register('exportDebugRuntimeInventory') {
+    doLast {
+      def cfg=app.configurations.getByName('debugRuntimeClasspath')
+      def rr=cfg.incoming.resolutionResult
+      def root=rr.rootComponent.get().id.displayName
+      def nodes=rr.allComponents.sort{it.id.displayName}.collect { c ->
+        [id:c.id.displayName, group:c.moduleVersion?.group, name:c.moduleVersion?.name, version:c.moduleVersion?.version,
+         dependencies:c.dependencies.findAll{it instanceof ResolvedDependencyResult}.collect{it.selected.id.displayName}.unique().sort(),
+         unresolved:c.dependencies.findAll{it instanceof UnresolvedDependencyResult}.collect{it.requested.displayName}.unique().sort()]
+      }
+      def artifacts=cfg.incoming.artifacts.artifacts.collect { [id:it.id.componentIdentifier.displayName,file:it.file.absolutePath] }.sort{it.id}
+      def output=app.rootProject.file('.build/runtime-inventory.json')
+      output.parentFile.mkdirs()
+      output.text=JsonOutput.prettyPrint(JsonOutput.toJson([root:root,configuration:cfg.name,components:nodes,artifacts:artifacts]))
+      println('Resolved '+nodes.size()+' graph nodes and '+artifacts.size()+' artifacts.')
+    }
+  }
+}

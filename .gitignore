@@ -1,0 +1,25 @@
+.gradle/
+.kotlin/
+.build/
+build/
+local.properties
+*.apk
+*.keystore
+*.litertlm
+
+# Local-only build/signing/auth data
+.env
+.env.*
+*.jks
+*.p12
+*.pem
+*.key
+*.tflite
+*.gguf
+*.safetensors
+*.onnx
+*.task
+*.apk
+*.aab
+*.log
+android-apk-verification.txt
